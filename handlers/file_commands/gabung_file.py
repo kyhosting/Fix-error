@@ -20,7 +20,7 @@ class GabungFileHandler:
         self.register_handlers()
     
     def register_handlers(self):
-        @self.app.on_message(filters.regex("^🗄️ GABUNG FILE$") & filters.private)
+        @self.app.on_message(filters.regex("^🜲 GABUNG FILE 🜲$") & filters.private)
         async def gabung_file_start(client: Client, message: Message):
             await self.handle_start(client, message)
     
@@ -163,7 +163,7 @@ Masukkan nama file hasil gabungan
         
         db = await get_db()
         user = await db.get_user(user_id)
-        keyboard = keyboards.get_main_menu(user.get('role', 'user'))
+        keyboard = keyboards.get_main_menu(user.get('role', 'user'), user_id)
         
         try:
             if file_type == 'txt':
@@ -182,7 +182,7 @@ Masukkan nama file hasil gabungan
             await db.log_action(user_id, "gabung_file", {"total_files": len(merge_files), "total_contacts": total})
             
         except Exception as e:
-            await message.reply(f"```\n❌ Error: {str(e)}\n```", reply_markup=keyboard)
+            await message.reply(f"```\n❌ Error: {str(e)}\n```", reply_markup=keyboard, parse_mode=ParseMode.MARKDOWN)
         finally:
             for f in merge_files:
                 file_utils.remove_file(f['path'])

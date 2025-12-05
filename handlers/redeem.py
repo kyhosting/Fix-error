@@ -12,7 +12,7 @@ class RedeemHandler:
         self.register_handlers()
     
     def register_handlers(self):
-        @self.app.on_message(filters.regex("^🎁 REDEEM$") & filters.private)
+        @self.app.on_message(filters.regex("^🜲 Redeem 🜲$") & filters.private)
         async def redeem_menu(client: Client, message: Message):
             await self.handle_redeem_menu(client, message)
     
@@ -27,11 +27,17 @@ class RedeemHandler:
 🎁 REDEEM CODE
 ───────────────────────────────────────
 
-Masukkan kode redeem untuk mengaktifkan
-VIP atau VVIP membership.
+Masukkan kode redeem Anda untuk
+mengaktifkan VIP/VVIP.
 
-Format: XXXXXX
+───────────────────────────────────────
+📌 Cara mendapatkan kode:
+───────────────────────────────────────
+• Hubungi admin/owner
+• Ikuti event/promo
+• Gabung grup VIP
 
+Silakan masukkan kode:
 ───────────────────────────────────────
 ```"""
         
@@ -56,21 +62,20 @@ Format: XXXXXX
             duration = result['duration']
             
             text = f"""```
-✅ REDEEM BERHASIL
+🎉 REDEEM BERHASIL!
 ───────────────────────────────────────
 
-🎉 Selamat! Kode berhasil di-redeem
+🔑 Kode    : {code}
+⭐ Akses   : {role_type}
+🕒 Durasi  : {duration} hari
 
-📦 Tipe: {role_type}
-⏰ Durasi: {duration} hari
-
-Nikmati fitur premium Anda!
-
+───────────────────────────────────────
+Selamat menikmati fitur premium!
 ───────────────────────────────────────
 ```"""
             
             user = await db.get_user(user_id)
-            keyboard = keyboards.get_main_menu(user.get('role', 'user'))
+            keyboard = keyboards.get_main_menu(user.get('role', 'user'), user_id)
             
             await db.log_action(user_id, "redeem_success", {"code": code, "type": role_type})
         else:
@@ -79,8 +84,6 @@ Nikmati fitur premium Anda!
 ───────────────────────────────────────
 
 {result['message']}
-
-Silakan coba lagi dengan kode yang valid.
 
 ───────────────────────────────────────
 ```"""

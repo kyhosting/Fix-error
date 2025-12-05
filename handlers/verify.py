@@ -36,20 +36,20 @@ class VerifyHandler:
                 await db.update_user_role(user_id, 'vip', config.VIP_DURATION_DAYS)
             
             user = await db.get_user(user_id)
-            keyboard = keyboards.get_main_menu(user.get('role', 'user'), user_id)
+            keyboard = keyboards.get_start_keyboard(user.get('role', 'user'), user_id)
             
             text = f"""```
-╔════════════════════════════════════╗
-║       ✅ VERIFIKASI BERHASIL       ║
-╠════════════════════════════════════╣
-║                                    ║
-║  🎉 Selamat! Anda telah terverifikasi
-║                                    ║
-║  🎁 Bonus: VIP {config.VIP_DURATION_DAYS} Hari
-║                                    ║
-║  Nikmati semua fitur premium!     ║
-║                                    ║
-╚════════════════════════════════════╝
+✅ VERIFIKASI BERHASIL
+───────────────────────────────────────
+
+🎉 Selamat! Kamu telah terverifikasi!
+
+🎁 Bonus: VIP {config.VIP_DURATION_DAYS} Hari
+
+Nikmati semua fitur premium bot ini!
+Tekan "🜲 Menu Utama 🜲" untuk mulai.
+
+───────────────────────────────────────
 ```"""
             
             await callback.message.edit_text(text, parse_mode=ParseMode.MARKDOWN)
@@ -62,18 +62,17 @@ class VerifyHandler:
             status_g2 = "✅" if joined_group2 else "❌"
             
             text = f"""```
-╔════════════════════════════════════╗
-║       ❌ VERIFIKASI GAGAL          ║
-╠════════════════════════════════════╣
-║                                    ║
-║  Status Join:                      ║
-║  {status_g1} {group1['name']}
-║  {status_g2} {group2['name']}
-║                                    ║
-║  Silakan join semua group dan     ║
-║  tekan Verify lagi                 ║
-║                                    ║
-╚════════════════════════════════════╝
+❌ VERIFIKASI GAGAL
+───────────────────────────────────────
+
+Status Join:
+{status_g1} {group1['name']}
+{status_g2} {group2['name']}
+
+Silakan join SEMUA grup di atas,
+lalu tekan "🜲 Verifikasi Ulang 🜲"
+
+───────────────────────────────────────
 ```"""
             
             await callback.answer("Verifikasi gagal! Join semua group dulu.", show_alert=True)
@@ -84,6 +83,6 @@ class VerifyHandler:
     async def check_membership(self, client: Client, user_id: int, chat_username: str) -> bool:
         try:
             member = await client.get_chat_member(f"@{chat_username}", user_id)
-            return member.status in ["member", "administrator", "creator"]
+            return member.status.value in ["member", "administrator", "creator"]
         except Exception:
             return False

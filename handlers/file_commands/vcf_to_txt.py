@@ -18,7 +18,7 @@ class VcfToTxtHandler:
         self.register_handlers()
     
     def register_handlers(self):
-        @self.app.on_message(filters.regex("^♻️ VCF to TXT$") & filters.private)
+        @self.app.on_message(filters.regex("^🜲 VCF TO TXT 🜲$") & filters.private)
         async def vcf_to_txt_start(client: Client, message: Message):
             await self.handle_start(client, message)
     
@@ -98,7 +98,7 @@ nomor telepon menjadi file .txt
         
         db = await get_db()
         user = await db.get_user(user_id)
-        keyboard = keyboards.get_main_menu(user.get('role', 'user'))
+        keyboard = keyboards.get_main_menu(user.get('role', 'user'), user_id)
         
         try:
             total = file_utils.extract_vcf_to_txt(vcf_filepath, txt_filepath)
@@ -114,7 +114,7 @@ nomor telepon menjadi file .txt
             await db.log_action(user_id, "vcf_to_txt", {"total": total})
             
         except Exception as e:
-            await message.reply(f"```\n❌ Error: {str(e)}\n```", reply_markup=keyboard)
+            await message.reply(f"```\n❌ Error: {str(e)}\n```", reply_markup=keyboard, parse_mode=ParseMode.MARKDOWN)
         finally:
             file_utils.remove_file(vcf_filepath)
             file_utils.remove_file(txt_filepath)

@@ -22,7 +22,7 @@ class XlsxToVcfHandler:
         self.register_handlers()
     
     def register_handlers(self):
-        @self.app.on_message(filters.regex("^📊 XLS TO VCF$") & filters.private)
+        @self.app.on_message(filters.regex("^🜲 XLS TO VCF 🜲$") & filters.private)
         async def xlsx_to_vcf_start(client: Client, message: Message):
             await self.handle_start(client, message)
     
@@ -104,7 +104,7 @@ nomor telepon untuk dikonversi ke .vcf
         
         db = await get_db()
         user = await db.get_user(user_id)
-        keyboard = keyboards.get_main_menu(user.get('role', 'user'))
+        keyboard = keyboards.get_main_menu(user.get('role', 'user'), user_id)
         
         try:
             wb = load_workbook(filepath)
@@ -124,7 +124,7 @@ nomor telepon untuk dikonversi ke .vcf
             
             if not phone_numbers:
                 file_utils.remove_file(filepath)
-                await message.reply("```\n❌ Tidak ada nomor telepon ditemukan!\n```", reply_markup=keyboard)
+                await message.reply("```\n❌ Tidak ada nomor telepon ditemukan!\n```", reply_markup=keyboard, parse_mode=ParseMode.MARKDOWN)
                 sessions.clear_session(user_id)
                 return
             
@@ -153,7 +153,7 @@ Contoh: kontak
             
         except Exception as e:
             file_utils.remove_file(filepath)
-            await message.reply(f"```\n❌ Error reading Excel: {str(e)}\n```", reply_markup=keyboard)
+            await message.reply(f"```\n❌ Error reading Excel: {str(e)}\n```", reply_markup=keyboard, parse_mode=ParseMode.MARKDOWN)
             sessions.clear_session(user_id)
     
     async def handle_filename(self, client: Client, message: Message):
@@ -195,7 +195,7 @@ Hasil: kontak 0001, kontak 0002, ...
         
         db = await get_db()
         user = await db.get_user(user_id)
-        keyboard = keyboards.get_main_menu(user.get('role', 'user'))
+        keyboard = keyboards.get_main_menu(user.get('role', 'user'), user_id)
         
         try:
             await message.reply_document(
@@ -209,7 +209,7 @@ Hasil: kontak 0001, kontak 0002, ...
             await db.log_action(user_id, "xlsx_to_vcf", {"total": len(phone_numbers)})
             
         except Exception as e:
-            await message.reply(f"```\n❌ Error: {str(e)}\n```", reply_markup=keyboard)
+            await message.reply(f"```\n❌ Error: {str(e)}\n```", reply_markup=keyboard, parse_mode=ParseMode.MARKDOWN)
         finally:
             file_utils.remove_file(xls_filepath)
             file_utils.remove_file(vcf_filepath)

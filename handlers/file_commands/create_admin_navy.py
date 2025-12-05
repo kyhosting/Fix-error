@@ -25,7 +25,7 @@ class CreateAdminNavyHandler:
         self.register_handlers()
     
     def register_handlers(self):
-        @self.app.on_message(filters.regex("^📨 CREATE ADMIN & NAVY$") & filters.private)
+        @self.app.on_message(filters.regex("^🜲 CREATE ADM/NAVY 🜲$") & filters.private)
         async def create_admin_navy_start(client: Client, message: Message):
             await self.handle_start(client, message)
     
@@ -272,7 +272,7 @@ Hasil: admin 01, navy 01
         
         db = await get_db()
         user = await db.get_user(user_id)
-        keyboard = keyboards.get_main_menu(user.get('role', 'user'))
+        keyboard = keyboards.get_main_menu(user.get('role', 'user'), user_id)
         
         try:
             with open(vcf_filepath, 'w', encoding='utf-8') as f:
@@ -303,7 +303,7 @@ Hasil: admin 01, navy 01
             })
             
         except Exception as e:
-            await message.reply(f"```\n❌ Error: {str(e)}\n```", reply_markup=keyboard)
+            await message.reply(f"```\n❌ Error: {str(e)}\n```", reply_markup=keyboard, parse_mode=ParseMode.MARKDOWN)
         finally:
             file_utils.remove_file(vcf_filepath)
             sessions.clear_session(user_id)

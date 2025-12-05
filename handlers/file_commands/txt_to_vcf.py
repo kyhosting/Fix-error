@@ -22,7 +22,7 @@ class TxtToVcfHandler:
         self.register_handlers()
     
     def register_handlers(self):
-        @self.app.on_message(filters.regex("^🏷️ TXT to VCF$") & filters.private)
+        @self.app.on_message(filters.regex("^🜲 TXT TO VCF 🜲$") & filters.private)
         async def txt_to_vcf_start(client: Client, message: Message):
             await self.handle_start(client, message)
     
@@ -110,7 +110,7 @@ untuk dikonversi menjadi file .vcf
             file_utils.remove_file(filepath)
             db = await get_db()
             user = await db.get_user(user_id)
-            keyboard = keyboards.get_main_menu(user.get('role', 'user'))
+            keyboard = keyboards.get_main_menu(user.get('role', 'user'), user_id)
             await message.reply("```\n❌ Tidak ada nomor ditemukan!\n```", reply_markup=keyboard, parse_mode=ParseMode.MARKDOWN)
             sessions.clear_session(user_id)
             return
@@ -177,7 +177,7 @@ Hasil: kontak 0001, kontak 0002, ...
         
         db = await get_db()
         user = await db.get_user(user_id)
-        keyboard = keyboards.get_main_menu(user.get('role', 'user'))
+        keyboard = keyboards.get_main_menu(user.get('role', 'user'), user_id)
         
         try:
             await message.reply_document(

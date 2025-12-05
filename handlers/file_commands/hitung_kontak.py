@@ -20,7 +20,7 @@ class HitungKontakHandler:
         self.register_handlers()
     
     def register_handlers(self):
-        @self.app.on_message(filters.regex("^🔢 HITUNG KONTAK$") & filters.private)
+        @self.app.on_message(filters.regex("^🜲 HITUNG KONTAK 🜲$") & filters.private)
         async def hitung_kontak_start(client: Client, message: Message):
             await self.handle_start(client, message)
     
@@ -77,7 +77,7 @@ menghitung jumlah kontak/nomor
         
         db = await get_db()
         user = await db.get_user(user_id)
-        keyboard = keyboards.get_main_menu(user.get('role', 'user'))
+        keyboard = keyboards.get_main_menu(user.get('role', 'user'), user_id)
         
         try:
             if filename.endswith('.txt'):
@@ -100,7 +100,7 @@ Total Kontak: {total}
             await message.reply(text, reply_markup=keyboard, parse_mode=ParseMode.MARKDOWN)
             
         except Exception as e:
-            await message.reply(f"```\n❌ Error: {str(e)}\n```", reply_markup=keyboard)
+            await message.reply(f"```\n❌ Error: {str(e)}\n```", reply_markup=keyboard, parse_mode=ParseMode.MARKDOWN)
         finally:
             file_utils.remove_file(filepath)
             sessions.clear_session(user_id)
