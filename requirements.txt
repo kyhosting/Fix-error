@@ -17,3 +17,10 @@ phonenumbers
 pyrogram
 python-dotenv
 tgcrypto
+aiosqlite
+openpyxl
+pycryptodome
+pyrogram
+python-dotenv
+tgcrypto
+vobject
